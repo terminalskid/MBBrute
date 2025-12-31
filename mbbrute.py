@@ -17,7 +17,9 @@ def test_key(key):
     command = f'mwcmd.exe /key {key}'
 
     try:
+        print(f"Testing key: {key}")
         result = subprocess.run(command, shell=True, capture_output=True, text=True)
+        print(f"Result for key {key}: {result.stdout}")
         if 'success' in result.stdout.lower():
             return True
         else:
